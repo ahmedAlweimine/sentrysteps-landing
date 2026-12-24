@@ -43,14 +43,19 @@
         <figure class="product-window">
           <div class="window-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ProofLog / Site monitoring</span><span class="window-label">Product preview</span></div>
           <div class="window-body">
-            <p class="window-title">Surface coverage exceptions</p>
-            <div class="shot shot-missed">
-              <img src="alerts-missed.PNG" alt="ProofLog's critical exceptions dashboard showing an open missed-shift alert, with acknowledge and resolve actions." width="1822" height="759" fetchpriority="high">
-              <span class="redact missed-site" aria-hidden="true">Site details hidden</span>
+            
+            <div class="demo-screen alert-screen" aria-label="Illustrative missed-shift record with fictional site">
+              <div class="screen-toolbar"><strong>Critical Exceptions</strong><span class="demo-label">Demo data</span></div>
+              <div class="demo-alert">
+                <div class="alert-tags"><span class="demo-badge badge-red">Missed shift</span><span class="demo-badge badge-red">P1</span><span class="demo-badge badge-neutral">Open</span></div>
+                <h3>No guard checked in</h3>
+                <dl class="alert-details"><div><dt>Site</dt><dd>Demo Site A</dd></div><div><dt>Schedule</dt><dd>8:00 PM – 4:00 AM</dd></div><div><dt>Attendance</dt><dd>No recorded shift</dd></div></dl>
+                <div class="demo-actions"><span>Supervisor review</span><span class="action-text">Acknowledge · Resolve</span></div>
+              </div>
             </div>
             <div class="window-bottom"><span class="signal" aria-hidden="true"></span><p>Detect gaps. Review the alert. Take action.</p></div>
           </div>
-          <figcaption>Actual product screenshot. Development records; identifying site details hidden.</figcaption>
+          <figcaption>Illustrative ProofLog view using entirely fictional demonstration records.</figcaption>
         </figure>
       </div>
     </div>
@@ -77,12 +82,15 @@
             <ul class="check-list"><li>GPS location captured at clock-in and clock-out</li><li>Configurable periodic location check-ins during active shifts</li><li>Site and schedule context in the operations dashboard</li></ul>
           </div>
           <figure class="screenshot">
-            <div class="shot shot-dashboard">
-              <img src="dashboard1.PNG" alt="Actual ProofLog active guard coverage table with status, distance, schedule, and pulse information." width="1918" height="766" loading="lazy">
-              <span class="redact dashboard-guard" aria-hidden="true">Guard details hidden</span>
-              <span class="redact dashboard-site" aria-hidden="true">Site hidden</span>
+            <div class="demo-screen coverage-screen" aria-label="Illustrative active guard coverage record">
+              <div class="screen-toolbar"><strong><span class="screen-dot"></span> Active Guard Coverage</strong><span class="demo-label">Demo data</span></div>
+              <div class="demo-coverage">
+                <div class="guard-identity"><span class="guard-avatar" aria-hidden="true">01</span><div><strong>Guard 01</strong><span>Demo Site B</span></div><span class="demo-badge badge-green">Active</span></div>
+                <dl class="coverage-stats"><div><dt>Schedule</dt><dd>8:00 PM – 4:00 AM</dd></div><div><dt>Distance</dt><dd class="stat-green">18 m</dd></div><div><dt>Allowed radius</dt><dd>30 m</dd></div><div><dt>Last check-in</dt><dd>8:30 PM</dd></div></dl>
+                <div class="demo-actions"><span><span class="screen-dot"></span> Periodic location check-in</span><span class="demo-badge badge-green">Within radius</span></div>
+              </div>
             </div>
-            <figcaption>Active guard coverage · Development screenshot, with names and site details hidden</figcaption>
+            <figcaption>Active guard coverage · Illustrative records; not live tracking</figcaption>
           </figure>
         </article>
         <article class="feature-row reverse">
@@ -93,11 +101,18 @@
             <ul class="check-list"><li>Automated missed-shift detection</li><li>Configurable time and geofence thresholds</li><li>Acknowledge and resolve reported alerts</li></ul>
           </div>
           <figure class="screenshot">
-            <div class="shot shot-geofence">
-              <img src="alerts-geofence.PNG" alt="Actual ProofLog geofence alert with distance, allowed radius, priority and supervisor actions." width="1542" height="759" loading="lazy">
-              <span class="redact geofence-details" aria-hidden="true">Guard and site details hidden</span>
+            <div class="demo-screen alert-screen" aria-label="Illustrative geofence alert for a fictional guard">
+              <div class="screen-toolbar"><strong>Location Exception</strong><span class="demo-label">Demo data</span></div>
+              <div class="demo-alert geofence-alert">
+                <div class="alert-tags"><span class="demo-badge badge-red">Outside geofence</span><span class="demo-badge badge-neutral">P3</span><span class="demo-badge badge-neutral">Open</span></div>
+                <h3>Guard 02 · Demo Site C</h3>
+                <dl class="alert-details"><div><dt>Schedule</dt><dd>4:00 PM – 12:00 AM</dd></div><div><dt>Check-in distance</dt><dd class="stat-red">94 m</dd></div><div><dt>Allowed radius</dt><dd>30 m</dd></div></dl>
+                <div class="distance-visual" aria-label="94 meter observed distance, compared with a 30 meter allowed radius"><span class="distance-bar"><i></i></span><span class="radius-tick"></span></div>
+                <div class="distance-labels"><span>0 m</span><span>30 m allowed</span><span>94 m observed</span></div>
+                <div class="demo-actions"><span>Supervisor review</span><span class="action-text">Acknowledge · Resolve</span></div>
+              </div>
             </div>
-            <figcaption>Outside-geofence exception · Development screenshot, with identifying details hidden</figcaption>
+            <figcaption>Geofence exception · Illustrative records, not a real incident</figcaption>
           </figure>
         </article>
         <article class="feature-row">
@@ -108,10 +123,18 @@
             <ul class="check-list"><li>Historical shifts and recorded status</li><li>Clock-in and clock-out evidence for supervisor review</li><li>Alert status and response history</li></ul>
           </div>
           <figure class="screenshot">
-            <div class="shot shot-history">
-              <img src="shifts-History.png" alt="Actual ProofLog shift history showing scheduled hours, active and completed statuses, recorded worked time and view-details buttons." width="1597" height="729" loading="lazy">
+            <div class="demo-screen history-screen">
+              <div class="screen-toolbar"><strong>Shift History</strong><span class="demo-label">Demo data</span></div>
+              <table class="demo-table" aria-label="Fictional work shift history">
+                <thead><tr><th scope="col">Guard / Site</th><th scope="col">Schedule</th><th scope="col">Status</th><th scope="col">Worked</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Guard 01</strong><small>Demo Site B</small></td><td>Dec 4<br>8 PM – 4 AM</td><td><span class="demo-badge badge-green">Completed</span></td><td>8h</td></tr>
+                  <tr><td><strong>Guard 02</strong><small>Demo Site C</small></td><td>Dec 4<br>4 PM – 12 AM</td><td><span class="demo-badge badge-green">Completed</span></td><td>8h</td></tr>
+                  <tr><td><strong>Guard 03</strong><small>Demo Site A</small></td><td>Dec 3<br>8 AM – 4 PM</td><td><span class="demo-badge badge-amber">Early leave</span></td><td>6h</td></tr>
+                </tbody>
+              </table>
             </div>
-            <figcaption>Shift history · Selected columns from a development screenshot</figcaption>
+            <figcaption>Shift history · Illustrative fictional attendance records</figcaption>
           </figure>
         </article>
       </div>
