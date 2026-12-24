@@ -1,564 +1,248 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>ProofLog | Enterprise Workforce Compliance & Telemetry Systems</title>
-
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-<style>
-/* Dynamic Enterprise Theme Token Layers */
-:root {
-    /* Dark Mode Defaults */
-    --bg-main: #0B0F19;
-    --bg-card: #151B2C;
-    --accent-blue: #2563EB;
-    --accent-emerald: #10B981;
-    --text-main: #F3F4F6;
-    --text-muted: #9CA3AF;
-    --border-color: #1E293B;
-    --navbar-bg: rgba(11, 15, 25, 0.85);
-    --hero-gradient-1: rgba(37, 99, 219, 0.08);
-    --hero-gradient-2: rgba(16, 185, 129, 0.03);
-    --hero-title-color: linear-gradient(to right, #FFFFFF, #D1D5DB);
-    --section-alt-bg: #0E1322;
-    --footer-bg: #06080E;
-    --font-stack: 'Plus Jakarta Sans', Arial, sans-serif;
-}
-
-[data-theme="light"] {
-    /* Light Mode Tokens */
-    --bg-main: #F9FAFB;
-    --bg-card: #FFFFFF;
-    --accent-blue: #2563EB;
-    --accent-emerald: #059669;
-    --text-main: #111827;
-    --text-muted: #4B5563;
-    --border-color: #E5E7EB;
-    --navbar-bg: rgba(249, 250, 251, 0.85);
-    --hero-gradient-1: rgba(37, 99, 219, 0.04);
-    --hero-gradient-2: rgba(16, 185, 129, 0.02);
-    --hero-title-color: linear-gradient(to right, #111827, #374151);
-    --section-alt-bg: #F3F4F6;
-    --footer-bg: #111827;
-}
-
-body {
-    background-color: var(--bg-main);
-    color: var(--text-main);
-    font-family: var(--font-stack);
-    letter-spacing: -0.01em;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-/* Premium Navbar Layout */
-.navbar {
-    background: var(--navbar-bg) !important;
-    backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border-color) !important;
-    transition: all 0.3s ease;
-}
-
-.navbar-brand {
-    font-weight: 800;
-    font-size: 1.4rem;
-    letter-spacing: -0.03em;
-    color: var(--text-main) !important;
-}
-
-.nav-link {
-    color: var(--text-muted) !important;
-    font-weight: 500;
-    font-size: 0.95rem;
-    transition: color 0.2s ease;
-}
-
-.nav-link:hover {
-    color: var(--text-main) !important;
-}
-
-/* Day/Night Toggler Element Customization */
-.theme-toggle-btn {
-    background: transparent;
-    border: 1px solid var(--border-color);
-    color: var(--text-muted);
-    padding: 8px 14px;
-    border-radius: 8px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s ease;
-}
-.theme-toggle-btn:hover {
-    color: var(--text-main);
-    border-color: var(--text-muted);
-}
-
-/* Hero Component Wrapper */
-.hero {
-    background: radial-gradient(circle at top right, var(--hero-gradient-1), transparent 45%),
-                radial-gradient(circle at bottom left, var(--hero-gradient-2), transparent 50%);
-    padding: 160px 0 100px 0;
-}
-
-.hero h1 {
-    font-size: 3.5rem;
-    font-weight: 800;
-    line-height: 1.15;
-    letter-spacing: -0.04em;
-    background: var(--hero-title-color);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-/* Core Buttons */
-.btn-primary-pro {
-    background: linear-gradient(135deg, var(--accent-blue), #3B82F6);
-    color: #FFFFFF !important;
-    border: none;
-    font-weight: 600;
-    padding: 14px 28px;
-    border-radius: 10px;
-    box-shadow: 0 4px 20px rgba(37, 99, 219, 0.25);
-    transition: all 0.2s ease;
-}
-
-.btn-primary-pro:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(37, 99, 219, 0.4);
-}
-
-.btn-outline-pro {
-    background: transparent;
-    color: var(--text-main);
-    border: 1px solid var(--border-color);
-    font-weight: 600;
-    padding: 14px 28px;
-    border-radius: 10px;
-    transition: all 0.2s ease;
-}
-
-.btn-outline-pro:hover {
-    border-color: var(--text-main);
-    background: rgba(255, 255, 255, 0.03);
-}
-
-/* Metric Strip Component */
-.metric-strip {
-    background-color: var(--bg-card);
-    border-top: 1px solid var(--border-color);
-    border-bottom: 1px solid var(--border-color);
-    padding: 50px 0;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.metric h2 {
-    font-weight: 800;
-    font-size: 2.2rem;
-    letter-spacing: -0.03em;
-    color: var(--accent-emerald);
-}
-
-.metric p {
-    color: var(--text-muted);
-    font-weight: 500;
-    margin-bottom: 0;
-}
-
-/* Enterprise Feature Cards */
-.section-padding {
-    padding: 100px 0;
-}
-
-.section-title {
-    font-size: 2.5rem;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-}
-
-.feature-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 14px;
-    padding: 40px 30px;
-    height: 100%;
-    transition: all 0.3s ease;
-}
-
-.feature-card:hover {
-    border-color: var(--accent-blue);
-    transform: translateY(-4px);
-}
-
-.feature-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    background: rgba(37, 99, 219, 0.1);
-    color: var(--accent-blue);
-    border-radius: 8px;
-    font-weight: 700;
-    margin-bottom: 24px;
-    border: 1px solid rgba(37, 99, 219, 0.2);
-}
-
-/* Interactive Component Simulator (Carousel Wrapper) */
-.carousel-inner {
-    border-radius: 16px;
-    border: 1px solid var(--border-color);
-    box-shadow: 0 30px 60px rgba(0,0,0,0.25);
-}
-
-.carousel-control-prev-icon,
-.carousel-control-next-icon {
-    background-color: rgba(11, 15, 25, 0.9);
-    padding: 24px;
-    border-radius: 50%;
-    border: 1px solid var(--border-color);
-    background-size: 45%;
-}
-
-/* Form Hardening Details */
-.form-card {
-    background-color: var(--bg-card);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 45px;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-.form-control-pro {
-    background-color: var(--bg-main);
-    border: 1px solid var(--border-color);
-    color: var(--text-main) !important;
-    padding: 14px;
-    border-radius: 8px;
-    transition: background-color 0.3s ease, border-color 0.3s ease;
-}
-
-/* Footer Section */
-.footer {
-    background-color: var(--footer-bg);
-    border-top: 1px solid var(--border-color);
-    padding: 60px 0;
-    color: var(--text-muted);
-    transition: background-color 0.3s ease, border-top-color 0.3s ease;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ProofLog helps security companies monitor guard attendance, detect missed shifts, and review site-presence alerts from one operations dashboard. Request a product demo.">
+  <meta name="theme-color" content="#0c182c">
+  <meta property="og:title" content="ProofLog — Know who showed up. Know when coverage is at risk.">
+  <meta property="og:description" content="Guard attendance, GPS check-ins, and missed-shift alerts for security operations.">
+  <meta property="og:type" content="website">
+  <title>ProofLog | Guard Attendance & Security Operations</title>
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>
 </head>
-
 <body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html" aria-label="ProofLog home"><span class="brand-mark" aria-hidden="true">P<span></span></span>ProofLog<span class="brand-dot">.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="#product">Product</a><a href="#how-it-works">How it works</a><a href="#trust">Reliability</a><a href="#faq">FAQ</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch color theme">Dark mode</button>
+      <a class="sign-in" href="https://prooflog-frontend-latest.onrender.com/">Sign in</a>
+      <a class="button primary nav-cta" href="#demo">Request a demo</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <p class="eyebrow hero-eyebrow"><span class="status-dot"></span> Built for security operations</p>
+        <h1>Know who showed up.<br><span>Know when coverage is at risk.</span></h1>
+        <p class="hero-description">Track guard attendance, review GPS check-ins, and detect missed shifts across your client sites — from one operations dashboard.</p>
+        <div class="button-row">
+          <a class="button primary" href="#demo">Request a live demo <span aria-hidden="true">→</span></a>
+          <a class="button secondary" href="#how-it-works">See how it works</a>
+        </div>
+        <p class="hero-note">See your actual workflow in a guided product demonstration.</p>
+      </div>
+      <div class="hero-visual">
+        <figure class="product-window">
+          <div class="window-head"><span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>ProofLog / Site monitoring</span><span class="window-label">Product preview</span></div>
+          <div class="window-body">
+            <p class="window-title">Surface coverage exceptions</p>
+            <div class="shot shot-missed">
+              <img src="alerts-missed.PNG" alt="ProofLog's critical exceptions dashboard showing an open missed-shift alert, with acknowledge and resolve actions." width="1822" height="759" fetchpriority="high">
+              <span class="redact missed-site" aria-hidden="true">Site details hidden</span>
+            </div>
+            <div class="window-bottom"><span class="signal" aria-hidden="true"></span><p>Detect gaps. Review the alert. Take action.</p></div>
+          </div>
+          <figcaption>Actual product screenshot. Development records; identifying site details hidden.</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="container benefit-strip">
+      <div><span class="mini-icon">✓</span><p><strong>Attendance visibility</strong><small>Know who has checked in</small></p></div>
+      <div><span class="mini-icon">⌖</span><p><strong>Site-presence evidence</strong><small>Review location check-ins</small></p></div>
+      <div><span class="mini-icon">!</span><p><strong>Proactive exceptions</strong><small>Identify missed shifts and violations</small></p></div>
+    </div>
+  </section>
 
-<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
-<div class="container">
-    <a class="navbar-brand" href="#">PROOFLOG</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar">
-        <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbar">
-        <ul class="navbar-nav ms-auto align-items-center">
-            <li class="nav-item"><a class="nav-link px-3" href="#features">Platform Features</a></li>
-            <li class="nav-item"><a class="nav-link px-3" href="#architecture">System Architecture</a></li>
-            <li class="nav-item me-3"><a class="nav-link px-3" href="#contact">Contact Operations</a></li>
-            
-            <li class="nav-item me-3">
-                <button id="themeToggler" class="theme-toggle-btn" aria-label="Toggle Theme Mode">
-                    <span id="themeToggleIcon">☀️ Light Mode</span>
-                </button>
-            </li>
-            
-            <li class="nav-item"><a href="https://prooflog-frontend-latest.onrender.com/" class="btn btn-primary-pro py-2 px-4 fs-6">Launch Console</a></li>  <!--href="https://app.sentrysteps.com"-->
-        </ul>
+  <section class="section" id="product">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">The product</p>
+        <h2>Less guessing. More accountability.</h2>
+        <p>When guards are spread across multiple sites, a phone call or paper sign-in sheet is not enough. ProofLog brings the information supervisors need into a single view.</p>
+      </div>
+      <div class="feature-list">
+        <article class="feature-row">
+          <div class="feature-content">
+            <p class="eyebrow">Attendance</p>
+            <h3>See which guards are on duty.</h3>
+            <p>Review active work shifts, the assigned site, scheduled hours, and the latest location check-in. Give supervisors a starting point for following up on attendance questions.</p>
+            <ul class="check-list"><li>GPS location captured at clock-in and clock-out</li><li>Configurable periodic location check-ins during active shifts</li><li>Site and schedule context in the operations dashboard</li></ul>
+          </div>
+          <figure class="screenshot">
+            <div class="shot shot-dashboard">
+              <img src="dashboard1.PNG" alt="Actual ProofLog active guard coverage table with status, distance, schedule, and pulse information." width="1918" height="766" loading="lazy">
+              <span class="redact dashboard-guard" aria-hidden="true">Guard details hidden</span>
+              <span class="redact dashboard-site" aria-hidden="true">Site hidden</span>
+            </div>
+            <figcaption>Active guard coverage · Development screenshot, with names and site details hidden</figcaption>
+          </figure>
+        </article>
+        <article class="feature-row reverse">
+          <div class="feature-content">
+            <p class="eyebrow">Exceptions</p>
+            <h3>Find out when something goes wrong.</h3>
+            <p>Detect missed coverage at scheduled sites, late arrivals, and location-distance violations. Give supervisors a clear place to review operational exceptions.</p>
+            <ul class="check-list"><li>Automated missed-shift detection</li><li>Configurable time and geofence thresholds</li><li>Acknowledge and resolve reported alerts</li></ul>
+          </div>
+          <figure class="screenshot">
+            <div class="shot shot-geofence">
+              <img src="alerts-geofence.PNG" alt="Actual ProofLog geofence alert with distance, allowed radius, priority and supervisor actions." width="1542" height="759" loading="lazy">
+              <span class="redact geofence-details" aria-hidden="true">Guard and site details hidden</span>
+            </div>
+            <figcaption>Outside-geofence exception · Development screenshot, with identifying details hidden</figcaption>
+          </figure>
+        </article>
+        <article class="feature-row">
+          <div class="feature-content">
+            <p class="eyebrow">Records</p>
+            <h3>Make attendance easier to review.</h3>
+            <p>Replace scattered information with a reviewable history of work shifts and their recorded status, schedule and worked time. Review questionable entries before making decisions.</p>
+            <ul class="check-list"><li>Historical shifts and recorded status</li><li>Clock-in and clock-out evidence for supervisor review</li><li>Alert status and response history</li></ul>
+          </div>
+          <figure class="screenshot">
+            <div class="shot shot-history">
+              <img src="shifts-History.png" alt="Actual ProofLog shift history showing scheduled hours, active and completed statuses, recorded worked time and view-details buttons." width="1597" height="729" loading="lazy">
+            </div>
+            <figcaption>Shift history · Selected columns from a development screenshot</figcaption>
+          </figure>
+        </article>
+      </div>
     </div>
-</div>
-</nav>
+  </section>
 
-<section class="hero">
-<div class="container">
-    <div class="row align-items-center g-5">
-        <div class="col-lg-6">
-            <h1 class="mb-4">Real-Time Workforce Compliance Processing</h1>
-            <p class="lead text-secondary mb-4 fs-5" style="line-height: 1.7;">
-                ProofLog tracks and mitigates operational risk across multi-site field guard infrastructures. Monitor attendance, enforce live geofencing criteria, and resolve schedule gaps through automated telemetry alerts.
-            </p>
-            <div class="d-flex gap-3 mt-4">
-                <a href="#contact" class="btn btn-primary-pro btn-lg px-4">Request Demo</a>
-                <a href="#features" class="btn btn-outline-pro btn-lg px-4">Technical Overview</a>
-            </div>
+  <section class="section workflow-section" id="how-it-works">
+    <div class="container">
+      <div class="section-intro left-intro">
+        <p class="eyebrow">How it works</p>
+        <h2>From the guard's check-in to the supervisor's decision.</h2>
+        <p>ProofLog connects site schedules, attendance records, and exception handling in one operational workflow.</p>
+      </div>
+      <ol class="steps">
+        <li><span class="step-number">01</span><h3>Set up sites and schedules</h3><p>Define where coverage is expected and when the site needs a guard on duty.</p></li>
+        <li><span class="step-number">02</span><h3>Record attendance</h3><p>Guards clock in and out; location information and periodic check-ins provide additional context when available.</p></li>
+        <li><span class="step-number">03</span><h3>Monitor and respond</h3><p>Supervisors review attendance and exceptions, then investigate and arrange coverage when needed.</p></li>
+      </ol>
+      <div class="scenario">
+        <div class="scenario-copy">
+          <p class="eyebrow">Example: an uncovered post</p>
+          <h3>Don't wait for the client to call.</h3>
+          <p>A security post is scheduled for 8:00 PM. No work shift is recorded for that occurrence. Once the detection criteria are met, ProofLog can surface a missed-shift alert for the supervisor to investigate.</p>
+          <p class="scenario-note">Illustrative workflow, not a guaranteed alert delivery time.</p>
         </div>
-        <div class="col-lg-6 text-center">
-            <img src="dashboard1.PNG" alt="ProofLog Operations Center" class="img-fluid rounded-4 border border-secondary shadow-lg" onerror="this.src='https://placehold.co/600x420/151b2c/ffffff?text=ProofLog+Operations+Control+Center'">
-        </div>
+        <ol class="scenario-flow">
+          <li><span class="flow-icon neutral">1</span><div><strong>8:00 PM — Coverage expected</strong><p>Scheduled post at a client site</p></div></li>
+          <li><span class="flow-icon warning">2</span><div><strong>No attendance found</strong><p>The scheduled detection checks for coverage</p></div></li>
+          <li><span class="flow-icon danger">3</span><div><strong>Missed-shift alert</strong><p>Repeated alerts for the same occurrence are deduplicated</p></div></li>
+          <li><span class="flow-icon success">4</span><div><strong>Supervisor investigates</strong><p>Review the exception and arrange coverage</p></div></li>
+        </ol>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<section class="metric-strip">
-<div class="container">
-    <div class="row g-4 text-center">
-        <div class="col-md-3 metric">
-            <h2>24/7/365</h2>
-            <p>Active Telemetry Scraping</p>
-        </div>
-        <div class="col-md-3 metric">
-            <h2>&lt; 50ms</h2>
-            <p>Geofence Polygon Validation</p>
-        </div>
-        <div class="col-md-3 metric">
-            <h2>100%</h2>
-            <p>Immutable Forensic Audit Logs</p>
-        </div>
-        <div class="col-md-3 metric">
-            <h2>Automated</h2>
-            <p>SLA Hazard Notification</p>
-        </div>
+  <section class="section audience-section">
+    <div class="container audience-grid">
+      <div>
+        <p class="eyebrow">Who we serve</p>
+        <h2>Designed around security teams in the field.</h2>
+        <p class="section-copy">Whether your team covers one site or multiple client properties, ProofLog helps connect field attendance with operational oversight.</p>
+        <a class="text-link" href="#demo">Discuss your team's needs <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="audience-cards">
+        <article><h3>Security agencies</h3><p>Monitor guards across client sites and follow up on attendance exceptions.</p></article>
+        <article><h3>Property security teams</h3><p>Review site coverage across commercial or residential properties.</p></article>
+        <article><h3>Construction-site security</h3><p>Monitor scheduled security coverage at protected facilities.</p></article>
+        <article><h3>Multi-site supervisors</h3><p>Get a central view of active work shifts and operational exceptions.</p></article>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<section id="features" class="section-padding">
-<div class="container">
-    <div class="text-center mb-5 max-width-600 mx-auto">
-        <h2 class="section-title mb-3">Architected for Operational Accountability</h2>
-        <p class="text-secondary fs-5">Eliminate coverage gaps and contractual compliance failures with deterministic data monitoring loops.</p>
+  <section class="section trust-section" id="trust">
+    <div class="container trust-grid">
+      <div>
+        <p class="eyebrow">Engineering &amp; reliability</p>
+        <h2>Accountability starts with trustworthy records.</h2>
+        <p class="section-copy">Behind ProofLog is a real engineering effort focused on data integrity, controlled access, and repeatable software validation.</p>
+        <a class="text-link" href="engineering.html">Read the engineering overview <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="trust-items">
+        <article><h3>Database-backed alert integrity</h3><p>The missed-shift engine uses database constraints to prevent duplicate alerts for the same schedule occurrence.</p></article>
+        <article><h3>Access by role</h3><p>Authentication and role-based authorization help separate guard and administrative functions.</p></article>
+        <article><h3>Automated software testing</h3><p>Unit and integration tests, PostgreSQL migrations, and CI/CD are used to validate changes before deployment.</p></article>
+      </div>
     </div>
-    
-    <div class="row g-4 mt-2">
-        <div class="col-md-4">
-            <div class="feature-card">
-                <div class="feature-badge">01</div>
-                <h4 class="fw-bold mb-3">Real-Time Centralized Console</h4>
-                <p class="text-secondary mb-0">Aggregate active officer telemetry, regional guard allocation metrics, and chronological event feeds within a single unified administrative node.</p>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="feature-card">
-                <div class="feature-badge">02</div>
-                <h4 class="fw-bold mb-3">Automated Lifecycle Alerts</h4>
-                <p class="text-secondary mb-3">Immediate computational notification engine tracking mission-critical operational breaches:</p>
-                <ul class="text-secondary ps-3 mb-0" style="font-size: 0.95rem;">
-                    <li class="mb-1">Unallocated / Missed Shift Windows</li>
-                    <li class="mb-1">Late Arrivals & Early Departures</li>
-                    <li class="mb-0">Geofence Perimeter Infractions</li>
-                </ul>
-            </div>
-        </div>
-        <div class="col-md-4">
-            <div class="feature-card">
-                <div class="feature-badge">03</div>
-                <h4 class="fw-bold mb-3">Forensic Audit Ledgers</h4>
-                <p class="text-secondary mb-0">Every triggered systemic incident maps securely across strict status boundaries: <strong>OPEN &rarr; ACKNOWLEDGED &rarr; RESOLVED</strong> with full timestamp and manager accountability auditing.</p>
-            </div>
-        </div>
-    </div>
-</div>
-</section>
+  </section>
 
-<section class="section-padding" style="background-color: var(--section-alt-bg); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); transition: background-color 0.3s ease, border-color 0.3s ease;">
-<div class="container">
-    <div class="row align-items-center g-5">
-        <div class="col-lg-5">
-            <h2 class="section-title mb-4">Built for Demanding Guard Environments</h2>
-            <p class="text-secondary mb-4 fs-5" style="line-height: 1.7;">
-                Most security providers track compliance after a client files a contract complaint. ProofLog reverses this vulnerability by introducing immediate structural alarms at the edge.
-            </p>
-            <div class="p-3 border-start border-primary border-3 bg-dark bg-opacity-10 rounded-end mb-4">
-                <p class="text-light mb-0 fw-medium">Operational Sectors Addressed:</p>
-                <span class="badge bg-secondary m-1 mt-2 px-2 py-1">Security Agencies</span>
-                <span class="badge bg-secondary m-1 mt-2 px-2 py-1">Property Management</span>
-                <span class="badge bg-secondary m-1 mt-2 px-2 py-1">Construction Assets</span>
-                <span class="badge bg-secondary m-1 mt-2 px-2 py-1">Mobile Patrol Ops</span>
-            </div>
-        </div>
-        
-        <div class="col-lg-7">
-            <div id="telemetryCarousel" class="carousel slide" data-bs-ride="carousel">
-                <div class="carousel-indicators">
-                    <button type="button" data-bs-target="#telemetryCarousel" data-bs-slide-to="0" class="active" aria-current="true"></button>
-                    <button type="button" data-bs-target="#telemetryCarousel" data-bs-slide-to="1"></button>
-                    <button type="button" data-bs-target="#telemetryCarousel" data-bs-slide-to="2"></button>
-                </div>
-                <div class="carousel-inner">
-                    <div class="carousel-item active">
-                        <img src="alerts-missed.PNG" class="d-block w-100" alt="SLA Exception Management" onerror="this.src='https://placehold.co/700x440/151b2c/ffffff?text=Exception:+MISSED_SHIFT+ALARM'">
-                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-90 border border-secondary rounded p-3 mb-3 mx-4 text-start">
-                            <h5 class="text-danger fw-bold">SLA Exception Management</h5>
-                            <p class="small text-secondary mb-0">Flags unassigned operational schedules using cron evaluation models before clients notice a gap.</p>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <img src="alerts-geofence.PNG" class="d-block w-100" alt="Deterministic Geofencing" onerror="this.src='https://placehold.co/700x440/151b2c/ffffff?text=Exception:+GEOFENCE_VIOLATION'">
-                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-90 border border-secondary rounded p-3 mb-3 mx-4 text-start">
-                            <h5 class="text-warning fw-bold">Geofence Boundary Violations</h5>
-                            <p class="small text-secondary mb-0">Triggers immediate alerts when guards exceed site radius parameters via Haversine mathematical filtering.</p>
-                        </div>
-                    </div>
-                    <div class="carousel-item">
-                        <img src="shifts-History.png" class="d-block w-100" alt="ShiftTimeContext Integration" onerror="this.src='https://placehold.co/700x440/151b2c/ffffff?text=Exception:+LATE_CLOCK_IN'">
-                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-90 border border-secondary rounded p-3 mb-3 mx-4 text-start">
-                            <h5 class="text-info fw-bold">Temporal Context Integration</h5>
-                            <p class="small text-secondary mb-0">Normalizes shift timestamps natively utilizing Java ZoneId mapping to account for multi-timezone deployments.</p>
-                        </div>
-                    </div>
-                </div>
-                <button class="carousel-control-prev" type="button" data-bs-target="#telemetryCarousel" data-bs-slide="prev">
-                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                </button>
-                <button class="carousel-control-next" type="button" data-bs-target="#telemetryCarousel" data-bs-slide="next">
-                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                </button>
-            </div>
-        </div>
+  <section class="section founder-section" id="about">
+    <div class="container founder-card">
+      <div class="founder-initials" aria-hidden="true">AA</div>
+      <div>
+        <p class="eyebrow">About the founder</p>
+        <h2>Built by someone who knows the field.</h2>
+        <p>ProofLog began with firsthand experience of security work and the limitations of manual attendance records. Ahmed Alweimine, a computer science PhD and Java software engineer with over four years of professional development experience, is building a practical alternative for teams that need better operational visibility.</p>
+        <p class="founder-signature"><strong>Ahmed Alweimine</strong><span>Founder · Sentry Steps LLC · Pittsburgh, Pennsylvania</span></p>
+      </div>
     </div>
-</div>
-</section>
+  </section>
 
-<section id="architecture" class="section-padding">
-<div class="container">
-    <div class="text-center mb-5">
-        <h2 class="section-title mb-3">Enterprise Cloud Architecture Stack</h2>
-        <p class="text-secondary fs-5 mx-auto max-width-600">Built using scalable decoupled layers ensuring fault tolerance under high-volume transaction load.</p>
+  <section class="section faq-section" id="faq">
+    <div class="container faq-grid">
+      <div>
+        <p class="eyebrow">Common questions</p>
+        <h2>What would you like to know?</h2>
+        <p class="section-copy">We'll walk through your specific workflow in a live demo.</p>
+      </div>
+      <div class="faq-list">
+        <details><summary>Is ProofLog a guard scheduling and payroll platform?</summary><p>ProofLog currently focuses on site schedules, attendance, location check-ins and operational exceptions. It is not presented as a payroll processing system or a complete replacement for your scheduling and HR tools.</p></details>
+        <details><summary>Does ProofLog continuously track guards?</summary><p>ProofLog records location information during attendance events and can request periodic check-ins during an active shift. Location accuracy, browser permissions, device connectivity and app availability affect the results. It does not guarantee continuous background tracking.</p></details>
+        <details><summary>Can I monitor multiple client sites?</summary><p>Yes. The dashboard and site schedules are designed to help administrators review guard activity and exceptions across sites.</p></details>
+        <details><summary>Can we investigate a missed shift or a geofence violation?</summary><p>Yes. Supervisors can review reported exceptions, acknowledge alerts and resolve them after investigation. Location and attendance records are supporting evidence, not proof that a guard was physically present at every moment.</p></details>
+        <details><summary>What does a demo cover?</summary><p>We'll review site setup, the guard clock-in workflow, the operations dashboard, alert handling, and how ProofLog fits your current processes. Tell us about your team so we can focus on relevant use cases.</p></details>
+      </div>
     </div>
-    
-    <div class="row text-center g-3 mb-5 fw-bold">
-        <div class="col-6 col-md-2"><div class="p-3 border border-secondary rounded bg-dark bg-opacity-10 text-secondary">Java 17</div></div>
-        <div class="col-6 col-md-2"><div class="p-3 border border-secondary rounded bg-dark bg-opacity-10 text-secondary">Spring Boot</div></div>
-        <div class="col-6 col-md-2"><div class="p-3 border border-secondary rounded bg-dark bg-opacity-10 text-secondary">PostgreSQL</div></div>
-        <div class="col-6 col-md-2"><div class="p-3 border border-secondary rounded bg-dark bg-opacity-10 text-secondary">Angular</div></div>
-        <div class="col-6 col-md-2"><div class="p-3 border border-secondary rounded bg-dark bg-opacity-10 text-secondary">Docker</div></div>
-        <div class="col-6 col-md-2"><div class="p-3 border border-secondary rounded bg-dark bg-opacity-10 text-secondary">GitHub Actions</div></div>
-    </div>
-    
-    <div class="row g-4 mt-2">
-        <div class="col-lg-6">
-            <div class="p-4 rounded-4 border border-secondary h-100 bg-dark bg-opacity-10">
-                <h5 class="text-primary fw-bold mb-3">&bull; Core Backend Engineering Stack</h5>
-                <ul class="text-secondary lh-lg mb-0">
-                    <li><strong>Spring Boot API Core:</strong> Houses RESTful data layer endpoints using modular MVC patterns.</li>
-                    <li><strong>Spring Security Network Layer:</strong> Enforces stateless JWT authorization structures with Role-Based Access Controls (RBAC).</li>
-                    <li><strong>Relational Data Ledger:</strong> Implements PostgreSQL with Hibernate optimization for low-latency telemetry index querying.</li>
-                </ul>
-            </div>
-        </div>
-        <div class="col-lg-6">
-            <div class="p-4 rounded-4 border border-secondary h-100 bg-dark bg-opacity-10">
-                <h5 class="text-success fw-bold mb-3">&bull; Client Application Interface Stack</h5>
-                <ul class="text-secondary lh-lg mb-0">
-                    <li><strong>Angular Component Architecture:</strong> Highly structured single-page architecture executing reactive state data binding.</li>
-                    <li><strong>Responsive Flex Grids:</strong> Built utilizing Bootstrap layout paradigms to enable mobile device triage adaptability.</li>
-                    <li><strong>Capacitor Integration Engine:</strong> Mobile-ready architecture shell mapping core tracking dependencies seamlessly.</li>
-                </ul>
-            </div>
-        </div>
-    </div>
-</div>
-</section>
+  </section>
 
-<section id="contact" class="section-padding" style="background: linear-gradient(to bottom, var(--bg-main), var(--footer-bg));">
-<div class="container">
-    <div class="row justify-content-center">
-        <div class="col-lg-8">
-            <div class="form-card shadow-lg">
-                <div class="text-center mb-4">
-                    <h2 class="fw-bold mb-2">Request Operational Demo</h2>
-                    <p class="text-secondary">Provide details regarding your enterprise deployment scale to initialize a sandbox environment.</p>
-                </div>
-                
-                <form action="https://formspree.io/f/meewgqnk" method="POST">
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="form-label text-secondary small fw-bold text-uppercase">Full Name</label>
-                            <input type="text" name="name" class="form-control form-control-pro" placeholder="Amanda Couch" required>
-                        </div>
-                        <div class="col-md-6">
-                            <label class="form-label text-secondary small fw-bold text-uppercase">Corporate Email</label>
-                            <input type="email" name="email" class="form-control form-control-pro" placeholder="operations@company.com" required>
-                        </div>
-                        <div class="col-md-12">
-                            <label class="form-label text-secondary small fw-bold text-uppercase">Company Name</label>
-                            <input type="text" name="company" class="form-control form-control-pro" placeholder="SS Security Business" required>
-                        </div>
-                        <div class="col-md-12">
-                            <label class="form-label text-secondary small fw-bold text-uppercase">Operational Fleet Scale (Estimated Guards)</label>
-                            <select name="scale" class="form-select form-control-pro" required>
-                                <option value="" disabled selected>Select active operational volume...</option>
-                                <option value="1-50">1 - 50 Officers</option>
-                                <option value="51-200">51 - 200 Officers</option>
-                                <option value="201+">201+ Enterprise Fleet Scale</option>
-                            </select>
-                        </div>
-                        <div class="col-md-12">
-                            <label class="form-label text-secondary small fw-bold text-uppercase">Custom Operational Requirements</label>
-                            <textarea name="message" rows="4" class="form-control form-control-pro" placeholder="Outline any multi-region or specific geofencing constraint criteria required for your assets..."></textarea>
-                        </div>
-                        <div class="col-md-12 mt-4">
-                            <button type="submit" class="btn btn-primary-pro w-100 py-3 fs-5">Initialize Demo Pipeline</button>
-                        </div>
-                    </div>
-                </form>
-                
-            </div>
-        </div>
+  <section class="section demo-section" id="demo">
+    <div class="container demo-grid">
+      <div class="demo-copy">
+        <p class="eyebrow hero-eyebrow">See ProofLog in action</p>
+        <h2>Take the first step toward better site visibility.</h2>
+        <p>Tell us about your security operation. We'll walk through the product and discuss how it could fit your workflows.</p>
+        <ul class="check-list"><li>Guided product demonstration</li><li>Discussion of your sites and attendance needs</li><li>Opportunity to ask technical and operational questions</li></ul>
+      </div>
+      <form class="demo-form" action="https://formspree.io/f/meewgqnk" method="POST">
+        <h3>Request a demo</h3>
+        <p>Tell us a little about your team.</p>
+        <label for="name">Full name <span>*</span></label>
+        <input id="name" name="name" type="text" autocomplete="name" required placeholder="Your name">
+        <label for="email">Work email <span>*</span></label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+        <label for="company">Company name <span>*</span></label>
+        <input id="company" name="company" type="text" autocomplete="organization" required placeholder="Company name">
+        <label for="scale">Number of guards <span>*</span></label>
+        <select id="scale" name="scale" required><option value="" selected disabled>Select team size</option><option value="1-50">1–50 guards</option><option value="51-200">51–200 guards</option><option value="201+">201+ guards</option></select>
+        <label for="message">How can we help? (optional)</label>
+        <textarea id="message" name="message" rows="3" placeholder="Number of sites, attendance challenges, or questions"></textarea>
+        <button class="button primary form-submit" type="submit">Request my demo <span aria-hidden="true">→</span></button>
+        <p class="form-note">Your form is submitted through Formspree to handle this inquiry. Please do not include sensitive employee or client information.</p>
+      </form>
     </div>
-</div>
-</section>
-
+  </section>
+</main>
 <footer class="footer">
-<div class="container">
-    <div class="row g-4 align-items-center text-center text-md-start">
-        <div class="col-md-6">
-            <h4 class="text-light fw-bold mb-2">PROOFLOG</h4>
-            <p class="small mb-0 text-secondary">A product of Sentry Steps LLC.<br>Engineered in Pittsburgh, Pennsylvania.</p>
-        </div>
-        <div class="col-md-6 text-md-end text-center">
-            <p class="small mb-1 text-light fw-medium">Operations Terminal: <a href="mailto:ahmed@sentrysteps.com" class="text-decoration-none text-primary">ahmed@sentrysteps.com</a></p>
-            <p class="small mb-3 text-light fw-medium">Corporate Portal: <a href="http://www.sentrysteps.com" class="text-decoration-none text-success">www.sentrysteps.com</a></p>
-            <span class="small d-block text-secondary">&copy; 2026 Sentry Steps LLC. All rights reserved. Code artifacts verified via Production CI/CD pipelines.</span>
-        </div>
-    </div>
-</div>
+  <div class="container footer-grid">
+    <div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">P<span></span></span>ProofLog<span class="brand-dot">.</span></a><p>Workforce verification and operational accountability for security companies.</p><p>A product of Sentry Steps LLC.<br>Pittsburgh, Pennsylvania.</p></div>
+    <div><h3>Product</h3><a href="#product">Features</a><a href="#how-it-works">How it works</a><a href="engineering.html">Engineering &amp; reliability</a></div>
+    <div><h3>Get in touch</h3><a href="#demo">Request a demo</a><a href="https://prooflog-frontend-latest.onrender.com/">Sign in</a></div>
+  </div>
+  <div class="container footer-bottom"><span>© 2026 Sentry Steps LLC. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
 </footer>
-
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-<script>
-const themeToggler = document.getElementById('themeToggler');
-const themeToggleIcon = document.getElementById('themeToggleIcon');
-
-themeToggler.addEventListener('click', () => {
-    const currentTheme = document.documentElement.getAttribute('data-theme');
-    let targetTheme = 'dark';
-    
-    if (currentTheme === 'dark' || !currentTheme) {
-        targetTheme = 'light';
-    }
-    
-    document.documentElement.setAttribute('data-theme', targetTheme);
-    localStorage.setItem('prooflog-preferred-theme', targetTheme);
-    updateToggleInterface(targetTheme);
-});
-
-function updateToggleInterface(theme) {
-    if (theme === 'light') {
-        themeToggleIcon.textContent = '🌙 Dark Mode';
-    } else {
-        themeToggleIcon.textContent = '☀️ Light Mode';
-    }
-}
-
-// Initialization validation to prevent layout flashes on load
-const savedTheme = localStorage.getItem('prooflog-preferred-theme') || 'dark';
-document.documentElement.setAttribute('data-theme', savedTheme);
-updateToggleInterface(savedTheme);
-</script>
-
 </body>
 </html>
