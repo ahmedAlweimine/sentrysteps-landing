@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An engineering overview of ProofLog's architecture, database-backed missed-shift alert integrity, and automated testing approach.">
+  <title>Engineering &amp; Reliability | ProofLog</title>
+  <link rel="stylesheet" href="landing.css">
+  <script src="landing.js" defer></script>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+<header class="header">
+  <div class="container nav-wrap">
+    <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">P<span></span></span>ProofLog<span class="brand-dot">.</span></a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="index.html#product">Product</a><a href="index.html#how-it-works">How it works</a><a href="engineering.html" aria-current="page">Engineering</a>
+      <button class="theme-toggle" type="button" aria-label="Switch to dark theme">Dark mode</button>
+      <a class="sign-in" href="https://prooflog-frontend-latest.onrender.com/">Sign in</a>
+      <a class="button primary nav-cta" href="index.html#demo">Request a demo</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero engineering-hero">
+    <div class="container">
+      <a class="hero-back" href="index.html">← Back to ProofLog</a>
+      <p class="eyebrow hero-eyebrow">Engineering &amp; reliability</p>
+      <h1>Built to protect the integrity<br>of operational records.</h1>
+      <p class="hero-description">ProofLog is a full-stack Java and Angular application with a particular focus on time, location, and database-backed business invariants.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-intro left-intro"><p class="eyebrow">System architecture</p><h2>Modular application. Relational source of truth.</h2><p>A Spring Boot backend owns business logic, database transactions and scheduled detection. Angular provides the guard and supervisor interface.</p></div>
+      <div class="architecture-flow" aria-label="Architecture: Angular client sends REST requests to Spring Boot, Spring Boot stores and queries PostgreSQL.">
+        <article><span>Client</span><h3>Angular</h3><p>Guard attendance, supervisor dashboard, GPS check-ins</p></article>
+        <span class="architecture-arrow" aria-hidden="true">→</span>
+        <article><span>Application</span><h3>Spring Boot / Java 17</h3><p>REST APIs, JWT and role-based access, business rules and scheduled alerts</p></article>
+        <span class="architecture-arrow" aria-hidden="true">→</span>
+        <article><span>Data</span><h3>PostgreSQL</h3><p>Relational records, transactions, constraints and Flyway migrations</p></article>
+      </div>
+      <div class="deployment-strip"><strong>Delivery pipeline</strong><span>GitHub Actions → automated tests → Docker → Render deployment</span></div>
+    </div>
+  </section>
+  <section class="section workflow-section">
+    <div class="container engineering-case">
+      <div>
+        <p class="eyebrow">Case study / PL-167</p>
+        <h2>Duplicate missed-shift alerts: solved at the database level.</h2>
+        <p class="section-copy">Multiple transactions can attempt to report the same missing schedule occurrence. A service-level existence check alone cannot guarantee uniqueness under concurrent execution.</p>
+        <h3>Engineering response</h3>
+        <ul class="check-list"><li>Introduce database-backed uniqueness for missed-shift alert identity.</li><li>Require each alert to reference a schedule through a NOT NULL constraint.</li><li>Verify the constraints using PostgreSQL integration tests, including concurrent transactions.</li></ul>
+      </div>
+      <aside class="case-panel">
+        <h3>Recorded validation</h3>
+        <dl><dt>10</dt><dd>Concurrent transactions in the duplicate-alert integration scenario</dd><dt>11</dt><dd>Integration test scenarios reported passing in the idempotency class</dd><dt>V12 / V13</dt><dd>Flyway migrations applied to the deployed PostgreSQL schema</dd></dl>
+        <p>These are engineering validation results from the PL-167 delivery, not workload benchmarks or a guarantee of service availability.</p>
+      </aside>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container engineering-details">
+      <div><p class="eyebrow">Design principles</p><h2>Business rules over individual features.</h2><p class="section-copy">The engineering roadmap treats attendance as a lifecycle with explicit invariants, not just a set of screens.</p></div>
+      <div class="principles">
+        <article><h3>Time and location context</h3><p>Client-captured and server-received timestamps, UTC storage, site time zones, and overnight schedule interpretation are part of the design. Client-reported GPS and time are subject to device and network limitations.</p></article>
+        <article><h3>Transaction integrity</h3><p>Database constraints and transactional operations reduce invalid and duplicate records; tests are used to demonstrate expected behavior under contention.</p></article>
+        <article><h3>WorkShift hardening roadmap</h3><p>Approved business requirements cover one active shift per guard, valid schedule relationships, authorized clock-out, exactly-once login/logout pulses, concurrent requests and rollback behavior. These are targets for the current TDD work, not a claim that every invariant is already enforced.</p></article>
+      </div>
+    </div>
+  </section>
+  <section class="section demo-section">
+    <div class="container closing-cta"><div><h2>See the product behind the engineering.</h2><p>Walk through real attendance, monitoring and exception workflows with the founder.</p></div><a class="button primary" href="index.html#demo">Request a demo →</a></div>
+  </section>
+</main>
+<footer class="footer"><div class="container footer-grid"><div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">P<span></span></span>ProofLog<span class="brand-dot">.</span></a><p>A product of Sentry Steps LLC.<br>Pittsburgh, Pennsylvania.</p></div><div><h3>Product</h3><a href="index.html#product">Features</a><a href="index.html#how-it-works">How it works</a><a href="engineering.html" aria-current="page">Engineering</a></div><div><h3>Get in touch</h3><a href="index.html#demo">Request a demo</a><a href="https://prooflog-frontend-latest.onrender.com/">Sign in</a></div></div><div class="container footer-bottom"><span>© 2026 Sentry Steps LLC. All rights reserved.</span><a href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
