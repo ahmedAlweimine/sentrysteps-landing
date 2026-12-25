@@ -19,7 +19,7 @@
     <a class="brand" href="index.html" aria-label="ProofLog home"><span class="brand-mark" aria-hidden="true">P<span></span></span>ProofLog<span class="brand-dot">.</span></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" aria-label="Toggle navigation"><span></span><span></span><span></span></button>
     <nav id="navigation" aria-label="Main navigation">
-      <a href="#product">Product</a><a href="#how-it-works">How it works</a><a href="#trust">Reliability</a><a href="#faq">FAQ</a>
+      <a href="#product">Product</a><a href="#shift-analytics">Shift analytics</a><a href="#how-it-works">How it works</a><a href="#trust">Reliability</a><a href="#faq">FAQ</a>
       <button class="theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch color theme">Dark mode</button>
       <a class="sign-in" href="https://prooflog-frontend-latest.onrender.com/">Sign in</a>
       <a class="button primary nav-cta" href="#demo">Request a demo</a>
@@ -138,6 +138,99 @@
           </figure>
         </article>
       </div>
+    </div>
+  </section>
+
+
+  <section class="section analytics-section" id="shift-analytics">
+    <div class="container">
+      <div class="section-intro">
+        <p class="eyebrow">Shift intelligence · Planned feature</p>
+        <h2>See what happened throughout a shift.</h2>
+        <p>Look beyond clock-in and clock-out. The planned Shift Details analytics will help supervisors review distance from the assigned site, location exceptions, return-to-site events and gaps in location reporting.</p>
+      </div>
+      <div class="analytics-preview">
+        <div class="analytics-preview-head">
+          <div><h3>Example shift review</h3><p>Demo Guard 01 · Demo Site A · 8:00 AM – 9:00 AM</p></div>
+          <span class="analytics-preview-label">Illustrative preview · In development</span>
+        </div>
+        <div class="analytics-policy">
+          <span><strong>20 m</strong> site radius</span>
+          <span><strong>+50 m</strong> warning buffer</span>
+          <span><strong>70 m</strong> outer warning boundary</span>
+        </div>
+        <div class="analytics-grid">
+          <figure class="analytics-chart distance-chart">
+            <h4>Distance from site over time</h4>
+            <p>Review when recorded locations move beyond the configured boundaries and return.</p>
+            <canvas id="shift-distance-chart" class="distance-canvas" role="img" aria-label="Illustrative distance by five-minute window. Distance rises from 12 meters to 178 meters, returns within 20 meters, then location data is missing for two windows before reporting resumes.">
+              Distance ranges from 10 m to 178 m; two windows have no observation. The sample data table below contains all values.
+            </canvas>
+            <div class="analytics-legend">
+              <span><i class="legend-dot is-green"></i> Within 20 m</span>
+              <span><i class="legend-dot is-yellow"></i> Above 20 m through 70 m</span>
+              <span><i class="legend-dot is-red"></i> Beyond 70 m</span>
+              <span><i class="legend-dot is-unknown"></i> No observation</span>
+            </div>
+            <figcaption>Sample observations are not proof of continuous presence. The line breaks where no location was recorded.</figcaption>
+          </figure>
+          <figure class="analytics-chart distribution-chart">
+            <h4>Geofence distribution</h4>
+            <p>Understand how the example reporting windows are classified.</p>
+            <div class="analytics-donut" role="img" aria-label="12 sample windows: 5 within radius, 2 near boundary, 3 outside, and 2 unknown">
+              <div class="donut-center"><strong>10/12</strong><span>windows with<br>observations</span></div>
+            </div>
+            <dl class="distribution-legend">
+              <div><dt><i class="legend-dot is-green"></i>Within radius</dt><dd>5 windows</dd></div>
+              <div><dt><i class="legend-dot is-yellow"></i>Near boundary</dt><dd>2 windows</dd></div>
+              <div><dt><i class="legend-dot is-red"></i>Outside geofence</dt><dd>3 windows</dd></div>
+              <div><dt><i class="legend-dot is-unknown"></i>Unknown</dt><dd>2 windows</dd></div>
+            </dl>
+            <figcaption>Counts of fictional five-minute windows, not verified time on site.</figcaption>
+          </figure>
+          <figure class="analytics-chart timeline-chart">
+            <div class="timeline-heading"><div><h4>Shift compliance timeline</h4><p>See the chronological sequence of reported status and unavailable telemetry.</p></div><span class="timeline-clock">Site local time</span></div>
+            <div class="analytics-timeline" role="img" aria-label="8:00 to 8:10 within radius; 8:10 to 8:15 near boundary; 8:15 to 8:30 outside; 8:30 to 8:35 near boundary; 8:35 to 8:40 within radius; 8:40 to 8:50 unknown; 8:50 to 9:00 within radius.">
+              <span class="is-green" style="flex:2" title="8:00–8:10 · Within radius"></span>
+              <span class="is-yellow" style="flex:1" title="8:10–8:15 · Near boundary"></span>
+              <span class="is-red" style="flex:3" title="8:15–8:30 · Outside geofence"></span>
+              <span class="is-yellow" style="flex:1" title="8:30–8:35 · Near boundary"></span>
+              <span class="is-green" style="flex:1" title="8:35–8:40 · Within radius"></span>
+              <span class="is-unknown" style="flex:2" title="8:40–8:50 · Unknown"></span>
+              <span class="is-green" style="flex:2" title="8:50–9:00 · Within radius"></span>
+            </div>
+            <div class="timeline-axis" aria-hidden="true"><span>8:00 AM</span><span>8:15</span><span>8:30</span><span>8:45</span><span>9:00 AM</span></div>
+            <div class="timeline-events">
+              <div><i class="legend-dot is-red"></i><div><strong>8:15 AM</strong><span>First outside window</span></div></div>
+              <div><i class="legend-dot is-green"></i><div><strong>8:35 AM</strong><span>First return window within radius</span></div></div>
+              <div><i class="legend-dot is-unknown"></i><div><strong>8:40–8:50 AM</strong><span>Reporting gap</span></div></div>
+            </div>
+            <figcaption>Unknown means missing evidence — not an automatic compliance violation.</figcaption>
+          </figure>
+        </div>
+        <details class="analytics-data">
+          <summary>View example chart data</summary>
+          <div class="analytics-table-wrap"><table class="analytics-table">
+            <caption>Fictional five-minute windows · one representative observation per reported window</caption>
+            <thead><tr><th scope="col">Window (AM)</th><th scope="col">Distance</th><th scope="col">Classification</th></tr></thead>
+            <tbody>
+              <tr><td>8:00–8:05</td><td>12 m</td><td>Within radius</td></tr>
+              <tr><td>8:05–8:10</td><td>16 m</td><td>Within radius</td></tr>
+              <tr><td>8:10–8:15</td><td>42 m</td><td>Near boundary</td></tr>
+              <tr><td>8:15–8:20</td><td>93 m</td><td>Outside geofence</td></tr>
+              <tr><td>8:20–8:25</td><td>178 m</td><td>Outside geofence</td></tr>
+              <tr><td>8:25–8:30</td><td>125 m</td><td>Outside geofence</td></tr>
+              <tr><td>8:30–8:35</td><td>58 m</td><td>Near boundary</td></tr>
+              <tr><td>8:35–8:40</td><td>18 m</td><td>Within radius</td></tr>
+              <tr><td>8:40–8:45</td><td>No observation</td><td>Unknown</td></tr>
+              <tr><td>8:45–8:50</td><td>No observation</td><td>Unknown</td></tr>
+              <tr><td>8:50–8:55</td><td>14 m</td><td>Within radius</td></tr>
+              <tr><td>8:55–9:00</td><td>10 m</td><td>Within radius</td></tr>
+            </tbody>
+          </table></div>
+        </details>
+      </div>
+      <div class="analytics-bottom"><p>These are planned visualizations using synthetic demonstration data, not live employee records or a released dashboard feature.</p><a class="text-link" href="#demo">Discuss shift reporting needs <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -262,7 +355,7 @@
 <footer class="footer">
   <div class="container footer-grid">
     <div><a class="brand footer-brand" href="index.html"><span class="brand-mark" aria-hidden="true">P<span></span></span>ProofLog<span class="brand-dot">.</span></a><p>Workforce verification and operational accountability for security companies.</p><p>A product of Sentry Steps LLC.<br>Pittsburgh, Pennsylvania.</p></div>
-    <div><h3>Product</h3><a href="#product">Features</a><a href="#how-it-works">How it works</a><a href="engineering.html">Engineering &amp; reliability</a></div>
+    <div><h3>Product</h3><a href="#product">Features</a><a href="#shift-analytics">Shift analytics preview</a><a href="#how-it-works">How it works</a><a href="engineering.html">Engineering &amp; reliability</a></div>
     <div><h3>Get in touch</h3><a href="#demo">Request a demo</a><a href="https://prooflog-frontend-latest.onrender.com/">Sign in</a></div>
   </div>
   <div class="container footer-bottom"><span>© 2026 Sentry Steps LLC. All rights reserved.</span><a href="#main">Back to top ↑</a></div>
